@@ -40,7 +40,7 @@ apps:
 parts:
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-7.0.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-5.1.4.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
@@ -69,8 +69,6 @@ parts:
       - libnuma-dev
       - libvpx-dev
       - libdav1d-dev
-    stage-packages:
-      - libmp3lame0
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -80,7 +78,7 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: v0.38.0
+    source-tag: v0.35.1
     after: [ffmpeg]
     plugin: meson
     meson-parameters:
@@ -96,25 +94,28 @@ parts:
       - -Dsndio=disabled
       - -Dsysconfdir=/snap/mpv/current/usr/share
       - -Ddrm=enabled
+      - -Dsdl2-audio=disabled
+      - -Dmanpage-build=disabled
     build-packages:
-      - curl
+      - cmake
       - libx264-dev
-      - libass-dev
+      - libx265-dev
       - libvorbis-dev
       - libjpeg-turbo8-dev
       - libxss-dev
       - libxpresent-dev
       - liblua5.2-dev
       - libass-dev
+      - libplacebo-dev
+      - libvdpau-dev
     prime:
-      - -usr/share/man
       - -usr/share/help
       - -usr/include
       - -usr/lib/*/pkgconfig
 
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
-    #source-tag: v0.26 (Disabled until next release to allow builds with latest ffmpeg)
+    source-tag: v0.26
     after: [mpv]
     plugin: meson
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
@@ -143,19 +144,27 @@ parts:
       - libnuma1
       - libx264-163
       - libx265-199
-      - libass9
       - libvdpau1
       - libvpx7
+      - libmp3lame0
+      - libplacebo192
+      - libopus0
+      - libvorbis0a
+      - libvorbisenc2
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
       - usr/lib/*/libXpresent*
       - usr/lib/*/liblua5.2.so*
-      - usr/lib/*/libdav1d.so*
+      - usr/lib/*/libdav1d*
       - usr/lib/*/libnuma*
       - usr/lib/*/libx264*
       - usr/lib/*/libx265*
-      - usr/lib/*/libass*
       - usr/lib/*/libvdpau*
       - usr/lib/*/libvpx*
+      - usr/lib/*/libplacebo*
+      - usr/lib/*/libopus*
+      - usr/lib/*/libmp3lame*
+      - usr/lib/*/libvorbis*
+      - usr/lib/*/libogg*
       - -usr/lib/arm-linux-gnueabihf/libnuma.so*
