@@ -98,9 +98,6 @@ parts:
       - -Dmanpage-build=disabled
     build-packages:
       - cmake
-      - libx264-dev
-      - libx265-dev
-      - libvorbis-dev
       - libjpeg-turbo8-dev
       - libxss-dev
       - libxpresent-dev
@@ -121,8 +118,6 @@ parts:
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
     meson-parameters:
       - -Dprefix=/usr
-    build-packages:
-      - libass-dev
     override-pull: |
       craftctl default
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
@@ -151,6 +146,7 @@ parts:
       - libopus0
       - libvorbis0a
       - libvorbisenc2
+      - libvulkan1
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -167,4 +163,5 @@ parts:
       - usr/lib/*/libmp3lame*
       - usr/lib/*/libvorbis*
       - usr/lib/*/libogg*
+      - usr/lib/*/libvulkan*
       - -usr/lib/arm-linux-gnueabihf/libnuma.so*
