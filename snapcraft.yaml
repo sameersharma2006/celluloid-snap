@@ -10,6 +10,13 @@ architectures:
   - build-on: arm64
   - build-on: armhf
 
+lint:
+  ignore:
+    - classic
+    - library:
+      - usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/lib/x86_64-linux-gnu/libplacebo.so
+
+
 slots:
   celluloid:
     interface: dbus
@@ -42,7 +49,7 @@ parts:
     source: https://ffmpeg.org/releases/ffmpeg-7.0.1.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
-      - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
+      - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
       - --disable-debug
       - --disable-doc
       - --disable-static
