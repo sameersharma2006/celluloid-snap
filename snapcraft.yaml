@@ -14,8 +14,7 @@ lint:
   ignore:
     - classic
     - library:
-      - usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/lib/x86_64-linux-gnu/libplacebo.so
-
+      - usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/lib/x86_64-linux-gnu/libplacebo.so.192
 
 slots:
   celluloid:
