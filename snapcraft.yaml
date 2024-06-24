@@ -27,7 +27,6 @@ apps:
     plugs:
       - home
       - audio-playback
-      - bluez
       - network
       - network-bind
       - network-status
@@ -40,7 +39,7 @@ apps:
 parts:
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-5.1.4.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-7.0.1.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET
@@ -78,10 +77,26 @@ parts:
       - -usr/include
       - -usr/lib/*/pkgconfig
 
+  libplacebo:
+    source: https://code.videolan.org/videolan/libplacebo.git
+    source-tag: v6.338.2
+    after: [ffmpeg]
+    plugin: meson
+    meson-parameters:
+      - -Dprefix=/usr
+      - -Dshaderc=disabled
+    build-packages:
+      - spirv-tools
+      - glslang-dev
+      - python3-mako
+    prime:
+      - -usr/include
+      - -usr/lib/*/pkgconfig
+
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: v0.35.1
-    after: [ffmpeg]
+    source-tag: v0.38.0
+    after: [libplacebo]
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
@@ -113,7 +128,7 @@ parts:
 
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
-    source-tag: v0.26
+    source-tag: v0.27
     after: [mpv]
     plugin: meson
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
