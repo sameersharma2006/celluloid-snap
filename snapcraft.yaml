@@ -92,7 +92,6 @@ parts:
     prime:
       - -usr/include
       - -usr/lib/*/pkgconfig
-      - -usr/lib/*/libplacebo*
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
@@ -159,7 +158,6 @@ parts:
       - libvdpau1
       - libvpx7
       - libmp3lame0
-      - libplacebo192
       - libopus0
       - libvorbis0a
       - libvorbisenc2
@@ -175,7 +173,6 @@ parts:
       - usr/lib/*/libx265*
       - usr/lib/*/libvdpau*
       - usr/lib/*/libvpx*
-      - usr/lib/*/libplacebo*
       - usr/lib/*/libopus*
       - usr/lib/*/libmp3lame*
       - usr/lib/*/libvorbis*
