@@ -10,12 +10,6 @@ architectures:
   - build-on: arm64
   - build-on: armhf
 
-lint:
-  ignore:
-    - classic
-    - library:
-      - usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/lib/x86_64-linux-gnu/libplacebo.so.192
-
 slots:
   celluloid:
     interface: dbus
@@ -98,6 +92,7 @@ parts:
     prime:
       - -usr/include
       - -usr/lib/*/pkgconfig
+      - -usr/lib/*/libplacebo*
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
