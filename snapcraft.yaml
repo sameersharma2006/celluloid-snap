@@ -122,6 +122,13 @@ parts:
       - libvdpau-dev
     prime:
       - -usr/share/help
+      - -usr/share/icons
+      - -usr/share/applications
+      - -usr/share/doc
+      - -usr/share/metainfo
+      - -usr/share/bash-completion
+      - -usr/share/zsh
+      - -usr/bin
       - -usr/include
       - -usr/lib/*/pkgconfig
 
@@ -160,7 +167,6 @@ parts:
       - libopus0
       - libvorbis0a
       - libvorbisenc2
-      - libvulkan1
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -176,5 +182,4 @@ parts:
       - usr/lib/*/libmp3lame*
       - usr/lib/*/libvorbis*
       - usr/lib/*/libogg*
-      - usr/lib/*/libvulkan*
       - -usr/lib/arm-linux-gnueabihf/libnuma.so*
