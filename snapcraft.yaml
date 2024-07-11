@@ -79,7 +79,7 @@ parts:
 
   libplacebo:
     source: https://code.videolan.org/videolan/libplacebo.git
-    source-tag: v6.338.2
+    source-tag: 'v7.349.0'
     after: [ffmpeg]
     plugin: meson
     meson-parameters:
@@ -95,7 +95,7 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: v0.38.0
+    source-tag: 'v0.38.0'
     after: [libplacebo]
     plugin: meson
     meson-parameters:
@@ -134,7 +134,7 @@ parts:
 
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
-    source-tag: v0.27
+    source-tag: 'v0.27'
     after: [mpv]
     plugin: meson
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
