@@ -80,26 +80,10 @@ parts:
       - -usr/include
       - -usr/lib/*/pkgconfig
 
-  libplacebo:
-    source: https://code.videolan.org/videolan/libplacebo.git
-    source-tag: 'v7.349.0'
-    after: [ffmpeg]
-    plugin: meson
-    meson-parameters:
-      - -Dprefix=/usr
-      - -Dshaderc=disabled
-    build-packages:
-      - spirv-tools
-      - glslang-dev
-      - python3-mako
-    prime:
-      - -usr/include
-      - -usr/lib/*/pkgconfig
-
   mpv:
     source: https://github.com/mpv-player/mpv.git
     source-tag: 'v0.38.0'
-    after: [libplacebo]
+    after: [ffmpeg]
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
@@ -107,12 +91,10 @@ parts:
       - -Dlibmpv=true
       - -Dx11=enabled
       - -Dwayland=enabled
-      - -Dshaderc=disabled
       - -Dpipewire=disabled
       - -Dalsa=disabled
       - -Djack=disabled
       - -Dsndio=disabled
-      - -Dsysconfdir=/snap/mpv/current/usr/share
       - -Ddrm=enabled
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
@@ -123,6 +105,8 @@ parts:
       - libxpresent-dev
       - liblua5.2-dev
       - libvdpau-dev
+      - libshaderc-dev
+      - libplacebo-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
@@ -160,18 +144,20 @@ parts:
       - libxss1
       - libass9
       - liblua5.2-0
-      - libdav1d5
+      - libdav1d7
       - libnuma1
-      - libx264-163
+      - libx264-164
       - libx265-199
       - libvdpau1
-      - libvpx7
+      - libvpx9
       - libmp3lame0
       - libopus0
       - libvorbis0a
       - libvorbisenc2
       - libaom3
       - libfdk-aac2
+      - libshaderc1
+      - libplacebo338
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -189,4 +175,8 @@ parts:
       - usr/lib/*/libogg*
       - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
+      - usr/lib/*/libshaderc*
+      - usr/lib/*/libplacebo*
+      - usr/lib/*/libvulkan*
+      - usr/lib/*/liblcms2*
       - -usr/lib/arm-linux-gnueabihf/libnuma.so*
