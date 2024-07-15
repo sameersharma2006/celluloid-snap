@@ -69,6 +69,7 @@ parts:
       - --enable-libass
       - --enable-libaom
       - --enable-libfdk-aac
+      - --enable-nonfree
     build-packages:
       - nasm
       - libmp3lame-dev
