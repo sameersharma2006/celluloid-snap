@@ -122,7 +122,6 @@ parts:
       - -Dalsa=disabled
       - -Djack=disabled
       - -Dsndio=disabled
-      - -Dsysconfdir=/snap/mpv/current/usr/share
       - -Ddrm=enabled
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
