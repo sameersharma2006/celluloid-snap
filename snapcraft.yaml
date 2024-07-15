@@ -59,6 +59,8 @@ parts:
       - --enable-libx265
       - --enable-libvpx
       - --enable-libass
+      - --enable-libaom
+      - --enable-libfdk-aac
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -70,6 +72,8 @@ parts:
       - libvpx-dev
       - libdav1d-dev
       - libass-dev
+      - libaom-dev
+      - libfdk-aac-dev
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -167,6 +171,8 @@ parts:
       - libopus0
       - libvorbis0a
       - libvorbisenc2
+      - libaom3
+      - libfdk-aac2
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -182,4 +188,6 @@ parts:
       - usr/lib/*/libmp3lame*
       - usr/lib/*/libvorbis*
       - usr/lib/*/libogg*
+      - usr/lib/*/libaom*
+      - usr/lib/*/libfdk*
       - -usr/lib/arm-linux-gnueabihf/libnuma.so*
