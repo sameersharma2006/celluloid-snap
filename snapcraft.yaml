@@ -1,14 +1,13 @@
 name: celluloid
-base: core22
+base: core24
 adopt-info: celluloid
 grade: stable
 confinement: strict
 compression: lzo
 license: GPL-3.0-or-later
-architectures:
-  - build-on: amd64
-  - build-on: arm64
-  - build-on: armhf
+platforms:
+  amd64:
+  arm64:
 
 slots:
   celluloid:
