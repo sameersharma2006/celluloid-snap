@@ -86,6 +86,7 @@ parts:
       - libaom-dev
       - libfdk-aac-dev
       - libffmpeg-nvenc-dev
+      - nvidia-cuda-toolkit
     prime:
       - -usr/share/doc
       - -usr/share/man
