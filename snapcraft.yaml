@@ -5,6 +5,8 @@ grade: stable
 confinement: strict
 compression: lzo
 license: GPL-3.0-or-later
+assumes:
+  - snapd2.62 #shmem plug needs snapd 2.54+, taking 2.62 for convenience
 platforms:
   amd64:
   arm64:
@@ -16,6 +18,11 @@ slots:
     name: io.github.celluloid_player.Celluloid
   mpris:
     name: Celluloid
+
+plugs:
+  shmem:
+    interface: shared-memory
+    private: true
 
 apps:
   celluloid:
@@ -32,6 +39,7 @@ apps:
       - removable-media
       - unity7
       - screen-inhibit-control
+      - shmem
     slots:
       - mpris
 
@@ -60,6 +68,9 @@ parts:
       - --enable-libass
       - --enable-libaom
       - --enable-libfdk-aac
+      - --enable-nonfree
+      - --enable-cuda-nvcc
+      - --enable-libnpp
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -73,6 +84,8 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
+      - libffmpeg-nvenc-dev
+      - nvidia-cuda-toolkit
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -179,4 +192,4 @@ parts:
       - usr/lib/*/libplacebo*
       - usr/lib/*/libvulkan*
       - usr/lib/*/liblcms2*
-      - -usr/lib/arm-linux-gnueabihf/libnuma.so*
+
