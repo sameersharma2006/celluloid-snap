@@ -10,7 +10,6 @@ assumes:
 architectures:
   - build-on: amd64
   - build-on: arm64
-  - build-on: armhf
 
 slots:
   celluloid:
@@ -202,4 +201,3 @@ parts:
       - usr/lib/*/libogg*
       - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
-      - -usr/lib/arm-linux-gnueabihf/libnuma.so*
