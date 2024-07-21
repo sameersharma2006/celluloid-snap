@@ -69,8 +69,8 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      #- --enable-cuda-nvcc
-      #- --enable-libnpp
+      #- --enable-cuda-nvcc  | ENABLE |
+      #- --enable-libnpp     | LATER  |
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -84,8 +84,8 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
-      #- libffmpeg-nvenc-dev
-      #- nvidia-cuda-toolkit
+      #- libffmpeg-nvenc-dev  | ENABLE |
+      #- nvidia-cuda-toolkit  | LATER  |
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -111,14 +111,13 @@ parts:
       - -Ddrm=enabled
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
+      - -Dshaderc=disabled
     build-packages:
       - cmake
       - libjpeg-turbo8-dev
       - libxss-dev
       - libxpresent-dev
       - liblua5.2-dev
-      - libvdpau-dev
-      - libshaderc-dev
       - libplacebo-dev
     prime:
       - -usr/share/help
@@ -153,15 +152,14 @@ parts:
     plugin: nil
     after: [celluloid]
     stage-packages:
+      - libass9
       - libxpresent1
       - libxss1
-      - libass9
       - liblua5.2-0
       - libdav1d7
       - libnuma1
       - libx264-164
       - libx265-199
-      - libvdpau1
       - libvpx9
       - libmp3lame0
       - libopus0
@@ -169,8 +167,8 @@ parts:
       - libvorbisenc2
       - libaom3
       - libfdk-aac2
-      - libshaderc1
       - libplacebo338
+      - libunibreak5
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -180,7 +178,6 @@ parts:
       - usr/lib/*/libnuma*
       - usr/lib/*/libx264*
       - usr/lib/*/libx265*
-      - usr/lib/*/libvdpau*
       - usr/lib/*/libvpx*
       - usr/lib/*/libopus*
       - usr/lib/*/libmp3lame*
@@ -188,7 +185,6 @@ parts:
       - usr/lib/*/libogg*
       - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
-      - usr/lib/*/libshaderc*
       - usr/lib/*/libplacebo*
-      - usr/lib/*/libvulkan*
       - usr/lib/*/liblcms2*
+      - usr/lib/*/libunibreak*
