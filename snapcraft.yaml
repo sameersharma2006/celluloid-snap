@@ -121,7 +121,6 @@ parts:
       - libplacebo-dev
       - libvdpau-dev
       - libxv-dev
-      - libgl-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
