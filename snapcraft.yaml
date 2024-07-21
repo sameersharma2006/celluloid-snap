@@ -119,6 +119,7 @@ parts:
       - libxpresent-dev
       - liblua5.2-dev
       - libplacebo-dev
+      - libvdpau-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
