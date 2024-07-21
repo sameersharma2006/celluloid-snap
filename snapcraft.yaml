@@ -69,8 +69,8 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      #- --enable-cuda-nvcc  | ENABLE |
-      #- --enable-libnpp     | LATER  |
+      - --enable-cuda-nvcc
+      - --enable-libnpp
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -84,8 +84,8 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
-      #- libffmpeg-nvenc-dev  | ENABLE |
-      #- nvidia-cuda-toolkit  | LATER  |
+      - libffmpeg-nvenc-dev
+      - nvidia-cuda-toolkit-gcc
     prime:
       - -usr/share/doc
       - -usr/share/man
