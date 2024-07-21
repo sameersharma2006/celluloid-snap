@@ -1,5 +1,5 @@
 name: celluloid
-base: core22
+base: core24
 adopt-info: celluloid
 grade: stable
 confinement: strict
@@ -7,9 +7,9 @@ compression: lzo
 license: GPL-3.0-or-later
 assumes:
   - snapd2.62 #shmem plug needs snapd 2.54+, taking 2.62 for convenience
-architectures:
-  - build-on: amd64
-  - build-on: arm64
+platforms:
+  amd64:
+  arm64:
 
 slots:
   celluloid:
@@ -69,8 +69,8 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      - --enable-cuda-nvcc
-      - --enable-libnpp
+      #- --enable-cuda-nvcc
+      #- --enable-libnpp  
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -84,8 +84,8 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
-      - libffmpeg-nvenc-dev
-      - nvidia-cuda-toolkit
+      #- libffmpeg-nvenc-dev
+      #- nvidia-cuda-toolkit-gcc
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -93,26 +93,10 @@ parts:
       - -usr/include
       - -usr/lib/*/pkgconfig
 
-  libplacebo:
-    source: https://code.videolan.org/videolan/libplacebo.git
-    source-tag: 'v7.349.0'
-    after: [ffmpeg]
-    plugin: meson
-    meson-parameters:
-      - -Dprefix=/usr
-      - -Dshaderc=disabled
-    build-packages:
-      - spirv-tools
-      - glslang-dev
-      - python3-mako
-    prime:
-      - -usr/include
-      - -usr/lib/*/pkgconfig
-
   mpv:
     source: https://github.com/mpv-player/mpv.git
     source-tag: 'v0.38.0'
-    after: [libplacebo]
+    after: [ffmpeg]
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
@@ -120,7 +104,6 @@ parts:
       - -Dlibmpv=true
       - -Dx11=enabled
       - -Dwayland=enabled
-      - -Dshaderc=disabled
       - -Dpipewire=disabled
       - -Dalsa=disabled
       - -Djack=disabled
@@ -128,13 +111,16 @@ parts:
       - -Ddrm=enabled
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
+      - -Dshaderc=disabled
     build-packages:
       - cmake
       - libjpeg-turbo8-dev
       - libxss-dev
       - libxpresent-dev
       - liblua5.2-dev
+      - libplacebo-dev
       - libvdpau-dev
+      - libxv-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
@@ -168,22 +154,24 @@ parts:
     plugin: nil
     after: [celluloid]
     stage-packages:
+      - libass9
       - libxpresent1
       - libxss1
-      - libass9
       - liblua5.2-0
-      - libdav1d5
+      - libdav1d7
       - libnuma1
-      - libx264-163
+      - libx264-164
       - libx265-199
-      - libvdpau1
-      - libvpx7
+      - libvpx9
       - libmp3lame0
       - libopus0
       - libvorbis0a
       - libvorbisenc2
       - libaom3
       - libfdk-aac2
+      - libplacebo338
+      - libunibreak5
+      - libxv1
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -193,7 +181,6 @@ parts:
       - usr/lib/*/libnuma*
       - usr/lib/*/libx264*
       - usr/lib/*/libx265*
-      - usr/lib/*/libvdpau*
       - usr/lib/*/libvpx*
       - usr/lib/*/libopus*
       - usr/lib/*/libmp3lame*
@@ -201,3 +188,7 @@ parts:
       - usr/lib/*/libogg*
       - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
+      - usr/lib/*/libplacebo*
+      - usr/lib/*/liblcms2*
+      - usr/lib/*/libunibreak*
+      - usr/lib/*/libXv*
