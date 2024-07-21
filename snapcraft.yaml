@@ -120,6 +120,8 @@ parts:
       - liblua5.2-dev
       - libplacebo-dev
       - libvdpau-dev
+      - libxv-dev
+      - libgl-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
@@ -170,6 +172,7 @@ parts:
       - libfdk-aac2
       - libplacebo338
       - libunibreak5
+      - libxv1
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -189,3 +192,4 @@ parts:
       - usr/lib/*/libplacebo*
       - usr/lib/*/liblcms2*
       - usr/lib/*/libunibreak*
+      - usr/lib/*/libXv*
