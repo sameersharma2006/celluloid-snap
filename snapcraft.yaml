@@ -69,8 +69,9 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      #- --enable-cuda-nvcc
-      #- --enable-libnpp  
+      - --enable-cuda-nvcc
+      - --enable-libnpp
+      - --nvccflags="-gencode arch=compute_52,code=sm_52 -O2"
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -84,8 +85,8 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
-      #- libffmpeg-nvenc-dev
-      #- nvidia-cuda-toolkit-gcc
+      - libffmpeg-nvenc-dev
+      - nvidia-cuda-toolkit-gcc
     prime:
       - -usr/share/doc
       - -usr/share/man
