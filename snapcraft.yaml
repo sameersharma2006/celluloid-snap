@@ -5,8 +5,12 @@ grade: stable
 confinement: strict
 compression: lzo
 license: GPL-3.0-or-later
+issues:
+  - https://codeberg.org/sameersharma2006/celluloid-snap/issues
+  - https://bugs.launchpad.net/celluloid-snap
+source-code: https://codeberg.org/sameersharma2006/celluloid-snap/src/branch/main/snapcraft.yaml
 assumes:
-  - snapd2.62 #shmem plug needs snapd 2.54+, taking 2.62 for convenience
+  - snapd2.62 #shmem plug needs snapd 2.54+, taking 2.62 for convenience.
 platforms:
   amd64:
   arm64:
@@ -69,9 +73,8 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      - --enable-cuda-nvcc
-      - --enable-libnpp
-      - --nvccflags="-gencode arch=compute_52,code=sm_52 -O2"
+      #- --enable-cuda-nvcc
+      #- --enable-libnpp
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -163,12 +166,6 @@ parts:
       - libnuma1
       - libx264-164
       - libx265-199
-      - libvpx9
-      - libmp3lame0
-      - libopus0
-      - libvorbis0a
-      - libvorbisenc2
-      - libaom3
       - libfdk-aac2
       - libplacebo338
       - libunibreak5
@@ -182,14 +179,7 @@ parts:
       - usr/lib/*/libnuma*
       - usr/lib/*/libx264*
       - usr/lib/*/libx265*
-      - usr/lib/*/libvpx*
-      - usr/lib/*/libopus*
-      - usr/lib/*/libmp3lame*
-      - usr/lib/*/libvorbis*
-      - usr/lib/*/libogg*
-      - usr/lib/*/libaom*
       - usr/lib/*/libfdk*
       - usr/lib/*/libplacebo*
-      - usr/lib/*/liblcms2*
       - usr/lib/*/libunibreak*
       - usr/lib/*/libXv*
