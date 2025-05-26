@@ -53,7 +53,7 @@ apps:
 parts:
   ffmpeg:
     plugin: autotools
-    source: https://www.ffmpeg.org/releases/ffmpeg-7.0.2.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
@@ -152,6 +152,8 @@ parts:
       craftctl default
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
       sed -e 's|Icon=io.github.celluloid_player.Celluloid|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.celluloid_player.Celluloid.svg|' -i data/io.github.celluloid_player.Celluloid.desktop.in
+    build-packages:
+      - libpciaccess-dev
     prime:
       - -usr/share/man
       - -usr/include
@@ -160,7 +162,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [celluloid]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.03.31/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.05.22/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
@@ -192,6 +194,7 @@ parts:
       - libplacebo338
       - libunibreak5
       - libxv1
+      - libpciaccess0
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -205,3 +208,4 @@ parts:
       - usr/lib/*/libplacebo*
       - usr/lib/*/libunibreak*
       - usr/lib/*/libXv*
+      - usr/lib/*/libpciaccess*
