@@ -10,7 +10,7 @@ issues:
   - https://bugs.launchpad.net/celluloid-snap
 source-code: https://codeberg.org/sameersharma2006/celluloid-snap/src/branch/main/snapcraft.yaml
 assumes:
-  - snapd2.62 #shmem plug needs snapd 2.54+, taking 2.62 for convenience.
+  - snapd2.62
 platforms:
   amd64:
   arm64:
