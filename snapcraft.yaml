@@ -53,7 +53,7 @@ apps:
 parts:
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-6.1.2.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
@@ -76,8 +76,8 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      #- --enable-cuda-nvcc
-      #- --enable-libnpp
+      #- --enable-cuda-nvcc , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
+      #- --enable-libnpp , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -91,8 +91,8 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
-      #- libffmpeg-nvenc-dev
-      #- nvidia-cuda-toolkit-gcc
+      #- libffmpeg-nvenc-dev , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
+      #- nvidia-cuda-toolkit-gcc , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -102,13 +102,12 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: 'v0.38.0'
+    source-tag: 'v0.40.0'
     after: [ffmpeg]
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release
-      - -Dlibmpv=true
       - -Dx11=enabled
       - -Dwayland=enabled
       - -Dpipewire=disabled
@@ -119,7 +118,6 @@ parts:
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
       - -Dshaderc=disabled
-      - -Dcplayer=false
       - -Dbuild-date=false
     build-packages:
       - cmake
@@ -130,6 +128,8 @@ parts:
       - libplacebo-dev
       - libvdpau-dev
       - libxv-dev
+      - ffmpeg
+      - libdisplay-info-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
@@ -197,6 +197,7 @@ parts:
       - libunibreak5
       - libxv1
       - libpciaccess0
+      - libdisplay-info1
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -211,3 +212,4 @@ parts:
       - usr/lib/*/libunibreak*
       - usr/lib/*/libXv*
       - usr/lib/*/libpciaccess*
+      - usr/lib/*/libdisplay-info*
