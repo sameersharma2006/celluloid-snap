@@ -119,6 +119,8 @@ parts:
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
       - -Dshaderc=disabled
+      - -Dcplayer=false
+      - -Dbuild-date=false
     build-packages:
       - cmake
       - libjpeg-turbo8-dev
@@ -142,7 +144,7 @@ parts:
 
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
-    source-tag: 'v0.28'
+    source-tag: 'v0.29'
     after: [mpv]
     plugin: meson
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
