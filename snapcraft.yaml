@@ -24,12 +24,7 @@ slots:
     bus: session
     name: io.github.celluloid_player.Celluloid
   mpris:
-    name: Celluloid
-
-plugs:
-  shmem:
-    interface: shared-memory
-    private: true
+    name: io.github.celluloid_player.Celluloid
 
 apps:
   celluloid:
