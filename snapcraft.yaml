@@ -24,7 +24,7 @@ slots:
     bus: session
     name: io.github.celluloid_player.Celluloid
   mpris:
-    name: io.github.celluloid_player.Celluloid
+    name: Celluloid
 
 apps:
   celluloid:
@@ -41,7 +41,6 @@ apps:
       - removable-media
       - unity7
       - screen-inhibit-control
-      - shmem
     slots:
       - mpris
 
