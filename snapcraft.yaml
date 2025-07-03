@@ -24,7 +24,7 @@ slots:
     bus: session
     name: io.github.celluloid_player.Celluloid
   mpris:
-    name: Celluloid
+    name: Celluloid #Dysfunctional,See: https://codeberg.org/sameersharma2006/celluloid-snap/issues/10 
 
 apps:
   celluloid:
@@ -42,7 +42,7 @@ apps:
       - unity7
       - screen-inhibit-control
     slots:
-      - mpris
+      - mpris #Dysfunctional,See: https://codeberg.org/sameersharma2006/celluloid-snap/issues/10 
 
 parts:
   ffmpeg:
@@ -158,7 +158,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [celluloid]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.05.22/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.06.30/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
