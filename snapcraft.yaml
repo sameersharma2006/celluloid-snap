@@ -148,6 +148,7 @@ parts:
       craftctl default
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
       sed -e 's|Icon=io.github.celluloid_player.Celluloid|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.celluloid_player.Celluloid.svg|' -i data/io.github.celluloid_player.Celluloid.desktop.in
+      sed -e 's|(MPRIS_BUS_NAME.*)|("org.mpris.MediaPlayer2.Celluloid")|' -i src/mpris/celluloid-mpris.c
     build-packages:
       - libpciaccess-dev
     prime:
