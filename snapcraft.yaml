@@ -10,7 +10,7 @@ issues:
   - https://bugs.launchpad.net/celluloid-snap
 source-code: https://codeberg.org/sameersharma2006/celluloid-snap/src/branch/main/snapcraft.yaml
 assumes:
-  - snapd2.62 #shmem plug needs snapd 2.54+, taking 2.62 for convenience.
+  - snapd2.62
 platforms:
   amd64:
   arm64:
@@ -24,12 +24,7 @@ slots:
     bus: session
     name: io.github.celluloid_player.Celluloid
   mpris:
-    name: Celluloid
-
-plugs:
-  shmem:
-    interface: shared-memory
-    private: true
+    name: Celluloid #Dysfunctional,See: https://codeberg.org/sameersharma2006/celluloid-snap/issues/10 
 
 apps:
   celluloid:
@@ -46,9 +41,8 @@ apps:
       - removable-media
       - unity7
       - screen-inhibit-control
-      - shmem
     slots:
-      - mpris
+      - mpris #Dysfunctional,See: https://codeberg.org/sameersharma2006/celluloid-snap/issues/10 
 
 parts:
   ffmpeg:
@@ -76,8 +70,8 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      - --enable-cuda-nvcc
-      - --enable-libnpp
+      #- --enable-cuda-nvcc , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
+      #- --enable-libnpp , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -91,8 +85,8 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
-      - libffmpeg-nvenc-dev
-      - nvidia-cuda-toolkit-gcc
+      #- libffmpeg-nvenc-dev , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
+      #- nvidia-cuda-toolkit-gcc , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -102,13 +96,12 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: 'v0.38.0'
+    source-tag: 'v0.40.0'
     after: [ffmpeg]
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release
-      - -Dlibmpv=true
       - -Dx11=enabled
       - -Dwayland=enabled
       - -Dpipewire=disabled
@@ -119,6 +112,7 @@ parts:
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
       - -Dshaderc=disabled
+      - -Dbuild-date=false
     build-packages:
       - cmake
       - libjpeg-turbo8-dev
@@ -128,6 +122,8 @@ parts:
       - libplacebo-dev
       - libvdpau-dev
       - libxv-dev
+      - ffmpeg
+      - libdisplay-info-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
@@ -142,7 +138,7 @@ parts:
 
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
-    source-tag: 'v0.27'
+    source-tag: 'v0.29'
     after: [mpv]
     plugin: meson
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
@@ -152,6 +148,8 @@ parts:
       craftctl default
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
       sed -e 's|Icon=io.github.celluloid_player.Celluloid|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.celluloid_player.Celluloid.svg|' -i data/io.github.celluloid_player.Celluloid.desktop.in
+    build-packages:
+      - libpciaccess-dev
     prime:
       - -usr/share/man
       - -usr/include
@@ -160,7 +158,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [celluloid]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.06/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.06.30/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
@@ -192,6 +190,8 @@ parts:
       - libplacebo338
       - libunibreak5
       - libxv1
+      - libpciaccess0
+      - libdisplay-info1
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -205,3 +205,5 @@ parts:
       - usr/lib/*/libplacebo*
       - usr/lib/*/libunibreak*
       - usr/lib/*/libXv*
+      - usr/lib/*/libpciaccess*
+      - usr/lib/*/libdisplay-info*
