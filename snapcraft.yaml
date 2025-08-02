@@ -41,6 +41,7 @@ apps:
       - removable-media
       - unity7
       - screen-inhibit-control
+      - optical-drive
     slots:
       - mpris
 
@@ -124,6 +125,9 @@ parts:
       - libxv-dev
       - ffmpeg
       - libdisplay-info-dev
+      - libdvdnav-dev
+      - libbluray-dev
+      - libcdio-cdda-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
@@ -193,6 +197,11 @@ parts:
       - libxv1
       - libpciaccess0
       - libdisplay-info1
+      - libdvdnav4
+      - libdvdread8t64
+      - libbluray2
+      - libcdio-cdda2t64
+      - libcdio19t64
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -208,3 +217,6 @@ parts:
       - usr/lib/*/libXv*
       - usr/lib/*/libpciaccess*
       - usr/lib/*/libdisplay-info*
+      - usr/lib/*/libdvd*
+      - usr/lib/*/libbluray*
+      - usr/lib/*/libcdio*
