@@ -128,6 +128,7 @@ parts:
       - libdvdnav-dev
       - libbluray-dev
       - libcdio-cdda-dev
+      - libcdio-paranoia-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
@@ -202,6 +203,7 @@ parts:
       - libbluray2
       - libcdio-cdda2t64
       - libcdio19t64
+      - libcdio-paranoia2t64
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
