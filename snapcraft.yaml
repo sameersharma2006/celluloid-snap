@@ -164,7 +164,7 @@ parts:
   yt-dlp:
     plugin: python
     after: [celluloid]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.08.22/yt-dlp.tar.gz
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.09.05/yt-dlp.tar.gz
     build-environment:
       - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
       - PYTHONPATH: ""
