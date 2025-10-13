@@ -32,6 +32,8 @@ apps:
     extensions: [gnome]
     common-id: io.github.celluloid_player.Celluloid
     desktop: usr/share/applications/io.github.celluloid_player.Celluloid.desktop
+    environment:
+      DISABLE_WAYLAND: 1
     plugs:
       - home
       - audio-playback
@@ -104,7 +106,7 @@ parts:
       - -Dprefix=/usr
       - -Dbuildtype=release
       - -Dx11=enabled
-      - -Dwayland=enabled
+      - -Dwayland=disabled
       - -Dpipewire=disabled
       - -Dalsa=disabled
       - -Djack=disabled
@@ -143,8 +145,8 @@ parts:
 
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
-    #source-tag: 'v0.29'
-    source-branch: 'master'
+    source-tag: 'v0.29'
+    #source-branch: 'master'
     after: [mpv]
     plugin: meson
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
