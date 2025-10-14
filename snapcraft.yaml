@@ -33,7 +33,7 @@ apps:
     common-id: io.github.celluloid_player.Celluloid
     desktop: usr/share/applications/io.github.celluloid_player.Celluloid.desktop
     environment:
-      DISABLE_WAYLAND: 1
+      DISABLE_WAYLAND: 1 #Temporary to workaround LP: #2125830
     plugs:
       - home
       - audio-playback
@@ -106,7 +106,7 @@ parts:
       - -Dprefix=/usr
       - -Dbuildtype=release
       - -Dx11=enabled
-      - -Dwayland=disabled
+      - -Dwayland=disabled #Temporary to workaround LP: #2125830
       - -Dpipewire=disabled
       - -Dalsa=disabled
       - -Djack=disabled
@@ -146,7 +146,7 @@ parts:
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
     source-tag: 'v0.29'
-    #source-branch: 'master'
+    #source-branch: 'master' #For testing against the development branch
     after: [mpv]
     plugin: meson
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
