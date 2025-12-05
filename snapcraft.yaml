@@ -164,28 +164,28 @@ parts:
       - -usr/include
       - -usr/lib/*/pkgconfig
 
-  yt-dlp:
-    plugin: python
-    after: [celluloid]
-    source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.09.26/yt-dlp.tar.gz
-    build-environment:
-      - PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
-      - PYTHONPATH: ""
-    prime:
-      - -bin/activate*
-      - -bin/Activate.ps1
-      - -bin/python*
-      - -bin/pip*
-      - -pyvenv.cfg
-      - -lib/**/setuptools*
-      - -lib/**/pip*
-      - -share/doc
-      - -share/man
-      - -include
+  #yt-dlp: (Disabled due to Maintenance Challenge)
+    #plugin: python
+    #after: [celluloid]
+    #source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.09.26/yt-dlp.tar.gz
+    #build-environment:
+      #- PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
+      #- PYTHONPATH: ""
+    #prime:
+      #- -bin/activate*
+      #- -bin/Activate.ps1
+      #- -bin/python*
+      #- -bin/pip*
+      #- -pyvenv.cfg
+      #- -lib/**/setuptools*
+      #- -lib/**/pip*
+      #- -share/doc
+      #- -share/man
+      #- -include
 
   deps:
     plugin: nil
-    after: [yt-dlp]
+    after: [celluloid]
     stage-packages:
       - libass9
       - libxpresent1
