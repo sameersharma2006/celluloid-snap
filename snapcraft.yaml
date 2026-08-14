@@ -33,7 +33,7 @@ apps:
     common-id: io.github.celluloid_player.Celluloid
     desktop: usr/share/applications/io.github.celluloid_player.Celluloid.desktop
     environment:
-      DISABLE_WAYLAND: 1 #Temporary to workaround LP: #2125830
+      DISABLE_WAYLAND: 1 #Temporary workaround for LP: #2125830
     plugs:
       - home
       - audio-playback
@@ -50,7 +50,7 @@ apps:
 parts:
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-6.1.4.tar.gz
+    source: https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
@@ -99,14 +99,14 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: 'v0.40.0'
+    source-tag: 'v0.41.0'
     after: [ffmpeg]
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release
       - -Dx11=enabled
-      - -Dwayland=disabled #Temporary to workaround LP: #2125830
+      - -Dwayland=disabled #Temporary workaround for LP: #2125830
       - -Dpipewire=disabled
       - -Dalsa=disabled
       - -Djack=disabled
@@ -145,7 +145,7 @@ parts:
 
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
-    source-tag: 'v0.29'
+    source-tag: 'v0.30'
     #source-branch: 'master' #For testing against the development branch
     after: [mpv]
     plugin: meson
