@@ -99,7 +99,7 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: 'v0.41.0'
+    source-tag: 'v0.40.0'
     after: [ffmpeg]
     plugin: meson
     meson-parameters:
