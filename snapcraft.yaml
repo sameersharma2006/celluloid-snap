@@ -125,12 +125,13 @@ parts:
       - libplacebo-dev
       - libvdpau-dev
       - libxv-dev
-      - ffmpeg
       - libdisplay-info-dev
       - libdvdnav-dev
       - libbluray-dev
       - libcdio-cdda-dev
       - libcdio-paranoia-dev
+      - libavfilter-dev
+      - ffmpeg
     prime:
       - -usr/share/help
       - -usr/share/icons
