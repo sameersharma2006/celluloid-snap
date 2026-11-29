@@ -71,6 +71,7 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
+      - --enable-vaapi
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -84,6 +85,7 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
+      - libva-dev
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -125,6 +127,7 @@ parts:
       - libbluray-dev
       - libcdio-cdda-dev
       - libcdio-paranoia-dev
+      - libva-dev
     prime:
       - -usr/share/help
       - -usr/share/icons
