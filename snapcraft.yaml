@@ -1,5 +1,5 @@
 name: celluloid
-base: core24
+base: core26
 adopt-info: celluloid
 grade: stable
 confinement: strict
@@ -16,7 +16,7 @@ platforms:
   arm64:
 
 environment:
-  PYTHONPATH: ${SNAP}/lib/python3.12/site-packages
+  PYTHONPATH: ${SNAP}/lib/python3.14/site-packages
 
 slots:
   celluloid:
@@ -32,8 +32,6 @@ apps:
     extensions: [gnome]
     common-id: io.github.celluloid_player.Celluloid
     desktop: usr/share/applications/io.github.celluloid_player.Celluloid.desktop
-    environment:
-      DISABLE_WAYLAND: 1 #Temporary workaround for LP: #2125830
     plugs:
       - home
       - audio-playback
@@ -50,7 +48,7 @@ apps:
 parts:
   ffmpeg:
     plugin: autotools
-    source: https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.gz
+    source: https://www.ffmpeg.org/releases/ffmpeg-8.1.3.tar.gz
     autotools-configure-parameters:
       - --prefix=/usr
       - --libdir=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
@@ -73,8 +71,6 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      #- --enable-cuda-nvcc , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
-      #- --enable-libnpp , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -88,8 +84,6 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
-      #- libffmpeg-nvenc-dev , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
-      #- nvidia-cuda-toolkit-gcc , https://codeberg.org/sameersharma2006/celluloid-snap/issues/6
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -99,15 +93,16 @@ parts:
 
   mpv:
     source: https://github.com/mpv-player/mpv.git
-    source-tag: 'v0.40.0'
+    source-tag: 'v0.41.0'
+    source-depth: 1
     after: [ffmpeg]
     plugin: meson
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release
-      - -Dx11=enabled
-      - -Dwayland=disabled #Temporary workaround for LP: #2125830
-      - -Dpipewire=disabled
+      #- -Dx11=enabled
+      #- -Dwayland=disabled 
+      #- -Dpipewire=disabled
       - -Dalsa=disabled
       - -Djack=disabled
       - -Dsndio=disabled
@@ -130,8 +125,6 @@ parts:
       - libbluray-dev
       - libcdio-cdda-dev
       - libcdio-paranoia-dev
-      - libavfilter-dev
-      - ffmpeg
     prime:
       - -usr/share/help
       - -usr/share/icons
@@ -147,7 +140,7 @@ parts:
   celluloid:
     source: https://github.com/celluloid-player/celluloid.git
     source-tag: 'v0.30'
-    #source-branch: 'master' #For testing against the development branch
+    source-depth: 1
     after: [mpv]
     plugin: meson
     parse-info: [usr/share/metainfo/io.github.celluloid_player.Celluloid.appdata.xml]
@@ -157,32 +150,15 @@ parts:
       craftctl default
       craftctl set version=$(git describe --tags --abbrev=0 | cut -c 2-)
       sed -e 's|Icon=io.github.celluloid_player.Celluloid|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.celluloid_player.Celluloid.svg|' -i data/io.github.celluloid_player.Celluloid.desktop.in
+      grep -qF 'Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.celluloid_player.Celluloid.svg' data/io.github.celluloid_player.Celluloid.desktop.in
       sed -e 's|(MPRIS_BUS_NAME.*)|("org.mpris.MediaPlayer2.Celluloid")|' -i src/mpris/celluloid-mpris.c
+      grep -qF '("org.mpris.MediaPlayer2.Celluloid")' src/mpris/celluloid-mpris.c
     build-packages:
       - libpciaccess-dev
     prime:
       - -usr/share/man
       - -usr/include
       - -usr/lib/*/pkgconfig
-
-  #yt-dlp: (Disabled due to Maintenance Challenge)
-    #plugin: python
-    #after: [celluloid]
-    #source: https://github.com/yt-dlp/yt-dlp/releases/download/2025.09.26/yt-dlp.tar.gz
-    #build-environment:
-      #- PATH: ${CRAFT_PART_INSTALL}/bin:${PATH}
-      #- PYTHONPATH: ""
-    #prime:
-      #- -bin/activate*
-      #- -bin/Activate.ps1
-      #- -bin/python*
-      #- -bin/pip*
-      #- -pyvenv.cfg
-      #- -lib/**/setuptools*
-      #- -lib/**/pip*
-      #- -share/doc
-      #- -share/man
-      #- -include
 
   deps:
     plugin: nil
@@ -195,16 +171,16 @@ parts:
       - libdav1d7
       - libnuma1
       - libx264-164
-      - libx265-199
+      - libx265-215
       - libfdk-aac2
-      - libplacebo338
-      - libunibreak5
+      - libplacebo360
+      - libunibreak6
       - libxv1
       - libpciaccess0
-      - libdisplay-info1
+      - libdisplay-info3
       - libdvdnav4
       - libdvdread8t64
-      - libbluray2
+      - libbluray3
       - libcdio-cdda2t64
       - libcdio19t64
       - libcdio-paranoia2t64
