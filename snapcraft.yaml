@@ -170,7 +170,7 @@ parts:
       - liblua5.2-0
       - libdav1d7
       - libnuma1
-      - libx264-164
+      - libx264-165
       - libx265-215
       - libfdk-aac2
       - libplacebo360
