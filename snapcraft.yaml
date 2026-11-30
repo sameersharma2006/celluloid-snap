@@ -71,7 +71,7 @@ parts:
       - --enable-libaom
       - --enable-libfdk-aac
       - --enable-nonfree
-      #- --enable-vaapi
+      - --enable-vaapi
     build-packages:
       - nasm
       - libmp3lame-dev
@@ -115,7 +115,7 @@ parts:
       - -Dbuild-date=false
       - -Dlibmpv=true
       - -Dcplayer=false
-      #- -Dvaapi=disabled
+      - -Dvaapi=enabled
     build-packages:
       - cmake
       - libjpeg-turbo8-dev
