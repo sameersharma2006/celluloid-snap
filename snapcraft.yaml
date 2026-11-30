@@ -108,11 +108,14 @@ parts:
       - -Dalsa=disabled
       - -Djack=disabled
       - -Dsndio=disabled
-      - -Ddrm=enabled
+      - -Ddrm=disabled
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
       - -Dshaderc=disabled
       - -Dbuild-date=false
+      - -Dlibmpv=true
+      - -Dcplayer=false
+      #- -Dvaapi=disabled
     build-packages:
       - cmake
       - libjpeg-turbo8-dev
@@ -131,14 +134,6 @@ parts:
       - libavfilter-dev
       - ffmpeg
     prime:
-      - -usr/share/help
-      - -usr/share/icons
-      - -usr/share/applications
-      - -usr/share/doc
-      - -usr/share/metainfo
-      - -usr/share/bash-completion
-      - -usr/share/zsh
-      - -usr/bin
       - -usr/include
       - -usr/lib/*/pkgconfig
 
