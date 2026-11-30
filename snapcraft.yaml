@@ -184,6 +184,7 @@ parts:
       - libcdio-cdda2t64
       - libcdio19t64
       - libcdio-paranoia2t64
+      - libudfread3
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -202,3 +203,4 @@ parts:
       - usr/lib/*/libdvd*
       - usr/lib/*/libbluray*
       - usr/lib/*/libcdio*
+      - usr/lib/*/libudfread*
