@@ -85,7 +85,6 @@ parts:
       - libass-dev
       - libaom-dev
       - libfdk-aac-dev
-      #- libva-dev
     prime:
       - -usr/share/doc
       - -usr/share/man
@@ -102,16 +101,13 @@ parts:
     meson-parameters:
       - -Dprefix=/usr
       - -Dbuildtype=release
-      #- -Dx11=enabled
-      #- -Dwayland=disabled 
-      #- -Dpipewire=disabled
       - -Dalsa=disabled
       - -Djack=disabled
       - -Dsndio=disabled
       - -Ddrm=disabled
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
-      - -Dshaderc=disabled
+      - -Dshaderc=enabled
       - -Dbuild-date=false
       - -Dlibmpv=true
       - -Dcplayer=false
@@ -130,9 +126,9 @@ parts:
       - libbluray-dev
       - libcdio-cdda-dev
       - libcdio-paranoia-dev
-      #- libva-dev
       - libavfilter-dev
       - ffmpeg
+      - libshaderc-dev
     prime:
       - -usr/include
       - -usr/lib/*/pkgconfig
@@ -185,6 +181,7 @@ parts:
       - libcdio19t64
       - libcdio-paranoia2t64
       - libudfread3
+      - libshaderc1
     prime:
       - usr/lib/*/libass*
       - usr/lib/*/libXss*
@@ -204,3 +201,4 @@ parts:
       - usr/lib/*/libbluray*
       - usr/lib/*/libcdio*
       - usr/lib/*/libudfread*
+      - usr/lib/*/libshaderc*
