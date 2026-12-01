@@ -107,7 +107,7 @@ parts:
       - -Ddrm=disabled
       - -Dsdl2-audio=disabled
       - -Dmanpage-build=disabled
-      - -Dshaderc=enabled
+      #- -Dshaderc=enabled
       - -Dbuild-date=false
       - -Dlibmpv=true
       - -Dcplayer=false
